@@ -67,7 +67,9 @@ a.show-more { display: inline-block; margin-top: 8px; padding: 6px 12px; backgro
   <button class="close-btn" onclick="closePopup()">إغلاق</button>
 </div>
 
-<script>
+<script>function convertToEnglishNumber(str) {
+  return str.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+}
 let horses = JSON.parse(localStorage.getItem('horses') || '[]');
 let bidderName = localStorage.getItem('bidderName') || "";
 
@@ -90,7 +92,17 @@ function goToMainMenu() {
   showSection('mainmenu');
 }
 
-function saveHorse() {
+function saveHorse() {// قراءة سعر البيع وتحويله لأرقام إنجليزية
+const salePrice = parseFloat(convertToEnglishNumber(document.getElementById('salePrice').value.trim()));
+
+// لو المستخدم ما كتب سعر البيع، أظهر رسالة خطأ
+if (isNaN(salePrice)) {
+  alert('يرجى إدخال سعر البيع');
+  return;
+}
+
+// إضافة وقت انتهاء المزاد بعد 24 ساعة من الآن
+const endTime = Date.now() + 24*60*60*1000; // 24 ساعة
   const name = document.getElementById('horseName').value.trim();
   const age = document.getElementById('horseAge').value.trim();
   const desc = document.getElementById('horseDesc').value.trim();
